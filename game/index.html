@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthlight Hollow — a tiny colony sim</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <div id="game-title">Hearthlight Hollow</div>
+        <div id="game-subtitle">a tiny colony sim · keep the hearth lit</div>
+      </div>
+    </div>
+    <div id="resources" aria-label="Resources"></div>
+    <div id="clockbox">
+      <div id="clock-day">Day 1 · Spring</div>
+      <div id="clock-phase">Morning</div>
+      <div id="clock-bar"><div id="clock-fill"></div></div>
+    </div>
+    <div id="speedbox">
+      <button class="speed-btn" id="btn-pause" title="Pause (Space)">❚❚</button>
+      <button class="speed-btn active" data-speed="1" title="Normal speed (1)">1×</button>
+      <button class="speed-btn" data-speed="2" title="Fast (2)">2×</button>
+      <button class="speed-btn" data-speed="4" title="Very fast (3)">4×</button>
+      <button class="speed-btn" id="btn-sound" title="Sound on/off">♪</button>
+      <button class="speed-btn" id="btn-restart" title="Restart colony">↺</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="mapwrap">
+      <canvas id="game-canvas" width="1120" height="760"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="event-card" class="hidden">
+        <div id="event-title">Event</div>
+        <div id="event-text"></div>
+        <div id="event-actions"></div>
+      </div>
+      <div id="build-menu">
+        <div id="build-head">
+          <span id="build-title">Build</span>
+          <span id="build-hint">Pick a building, then click the map · Esc cancels · B toggles</span>
+          <button id="build-toggle" title="Toggle build menu (B)">▾</button>
+        </div>
+        <div id="build-cards"></div>
+      </div>
+      <div id="tooltip" class="hidden"></div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <div id="overlay-title">Hearthlight Hollow</div>
+          <div id="overlay-text"></div>
+          <button id="overlay-btn">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="sidepanel">
+      <section class="panel" id="panel-colonists">
+        <h2>Colonists <span id="pop-count"></span></h2>
+        <div id="colonist-list"></div>
+      </section>
+      <section class="panel" id="panel-selected">
+        <h2>Selected</h2>
+        <div id="selected-body">Click a colonist, tree, rock or building.<br><span class="dim">Right-click the ground to send the selected colonist there.</span></div>
+      </section>
+      <section class="panel" id="panel-jobs">
+        <h2>Work priorities</h2>
+        <div id="job-priorities"></div>
+      </section>
+      <section class="panel" id="panel-goals">
+        <h2>Hollow goals</h2>
+        <ul id="goal-list"></ul>
+      </section>
+      <section class="panel" id="panel-log">
+        <h2>Chronicle</h2>
+        <div id="log-list"></div>
+      </section>
+      <section class="panel" id="panel-help">
+        <h2>How to play</h2>
+        <p>Your colonists work on their own — you steer. Mark trees, bushes and rocks for harvest, place buildings, and keep everyone fed, warm and rested before winter bites.</p>
+        <p><b>Keys:</b> Space pause · 1/2/3 speed · B build menu · WASD / arrows pan · wheel zoom · Esc cancel.</p>
+        <p>Chains matter: <b>wood → planks → workshop → tools</b>, and <b>berries → meals</b> at the hearth. Tools make every job faster; a cold, hungry colonist works slowly and may leave.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
